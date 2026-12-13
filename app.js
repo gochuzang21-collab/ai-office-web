@@ -25,12 +25,31 @@
 
   var PEOPLE = {
     me: { label: "나", avatar: "나" },
-    muse: { label: "메타 뮤즈", avatar: "뮤" },
-    pickle: { label: "피클 AI", avatar: "피" }
+    muse: { label: "뮤즈", avatar: "뮤" },
+    pickle: { label: "에리카", avatar: "에" },
+    najusanghoe: { label: "나주상회", avatar: "상" },
+    ddokddoki: { label: "똑똑이", avatar: "똑" }
   };
-  // 배지용 짧은 이름 (매뉴얼 표기 그대로)
-  var BADGE_TARGET = { "agent-room": "메타 뮤즈", pickle: "피클AI" };
-  var TARGET_LABEL = { web: "메타 뮤즈", "agent-room": "메타 뮤즈", pickle: "피클 AI" };
+  // 배지용 짧은 이름
+  var BADGE_TARGET = {
+    "agent-room": "뮤즈",
+    pickle: "에리카",
+    najusanghoe: "나주상회",
+    ddokddoki: "똑똑이"
+  };
+  // source → 말풍선/아바타 종류 (사람 지시 web 은 뮤즈로 보여 줍니다)
+  var SOURCE_SIDE = {
+    web: "muse",
+    "agent-room": "muse",
+    pickle: "pickle",
+    najusanghoe: "najusanghoe",
+    ddokddoki: "ddokddoki"
+  };
+  var DESK_TARGETS = ["agent-room", "pickle", "najusanghoe", "ddokddoki"];
+
+  function sideOf(source) {
+    return SOURCE_SIDE[source] || "muse";
+  }
 
   /* ── 상태 ───────────────────────────────────────────────── */
 
@@ -449,7 +468,7 @@
 
         (replies.items || []).forEach(function (item) {
           if (item.meeting_id) return; // 회의 답변은 채팅방에서 봅니다
-          if (item.source !== "web" && item.source !== "pickle") return;
+          if (!SOURCE_SIDE[item.source]) return;
           var known = state.desk.get(item.id);
           if (known) {
             if (!known.answer && item.reply) newAnswers += 1;
@@ -528,7 +547,7 @@
           time: fmtTime(item.createdAt)
         })
       );
-      var answerSide = item.source === "pickle" ? "pickle" : "muse";
+      var answerSide = sideOf(item.source);
       if (item.answer) {
         thread.appendChild(
           messageRow({ side: answerSide, text: item.answer, time: fmtTime(item.answeredAt) })
@@ -550,7 +569,8 @@
       input.focus();
       return;
     }
-    var source = $("#desk-target").value === "pickle" ? "pickle" : "web";
+    var selected = $("#desk-target").value;
+    var source = DESK_TARGETS.indexOf(selected) >= 0 ? selected : "agent-room";
     state.busy = true;
     $("#desk-send").disabled = true;
 
@@ -694,7 +714,7 @@
         );
       }
 
-      var answerSide = item.source === "pickle" ? "pickle" : "muse";
+      var answerSide = sideOf(item.source);
       if (item.reply) {
         thread.appendChild(
           messageRow({
@@ -770,9 +790,9 @@
       .then(function (data) {
         input.value = "";
         if (state.meeting) {
-          toast("자동 회의 " + state.turns + "턴을 시작했어요. 메타 뮤즈가 첫 답을 준비해요.");
+          toast("자동 회의 " + state.turns + "턴을 시작했어요. 뮤즈가 첫 답을 준비해요.");
         } else if (data && data.item) {
-          toast("메타 뮤즈에게 보냈어요.");
+          toast("뮤즈에게 보냈어요.");
         }
         return syncRoom();
       })
@@ -832,12 +852,12 @@
       guidance.textContent =
         "자동 회의 " +
         state.turns +
-        "턴 · 주제를 보내면 메타 뮤즈가 열고 피클 AI와 번갈아 답해요. 매번 상대 답변을 인용해 이어 갑니다.";
+        "턴 · 주제를 보내면 뮤즈가 열고 에리카 → 나주상회 → 똑똑이 순으로 네 사람이 이어 답해요. 매번 직전 답변을 인용해 이어 갑니다.";
       input.placeholder =
         "회의 주제를 적어 주세요. (" + state.turns + "턴 · 예: 이번 주 홍어 프로모션 기획)";
     } else {
       guidance.textContent = "한 번만 물어보고 답을 받아요.";
-      input.placeholder = "메타 뮤즈에게 한 번 묻기";
+      input.placeholder = "뮤즈에게 한 번 묻기";
     }
   }
 

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#111827" />
-    <meta name="description" content="피클 AI와 메타 뮤즈가 한 화면에서 지시를 받고 자동 회의로 이어지는 비서실 대시보드" />
+    <meta name="description" content="뮤즈·에리카·나주상회·똑똑이 네 에이전트가 한 화면에서 지시를 받고 자동 회의로 이어지는 비서실 대시보드" />
     <title>AI 비서실 · 릴레이 대시보드</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="config.js"></script>
@@ -15,9 +15,9 @@
     <div id="login-view" class="login">
       <div class="login-card">
         <p class="eyebrow">AI OFFICE · RELAY</p>
-        <h1>웹 화면 하나에<br />두 AI를 세웁니다</h1>
+        <h1>웹 화면 하나에<br />네 AI를 세웁니다</h1>
         <p class="lead">
-          피클 AI(비서실)와 메타 뮤즈가 이 화면에서 지시를 받고, 4·6·8턴 자동 회의로
+          뮤즈 · 에리카 · 나주상회 · 똑똑이가 이 화면에서 지시를 받고, 4·6·8턴 자동 회의로
           서로 이어 받습니다.
         </p>
 
@@ -32,7 +32,7 @@
         <ul class="login-list">
           <li><span>1</span>구글 계정으로 로그인</li>
           <li><span>2</span>비서실 지시 · 에이전트 채팅방</li>
-          <li><span>3</span>4·6·8턴 자동 회의</li>
+          <li><span>3</span>4·6·8턴 4자 자동 회의</li>
         </ul>
         <p class="fineprint">허용된 이메일만 들어올 수 있습니다. 세션은 이 탭을 닫으면 사라집니다.</p>
       </div>
@@ -100,8 +100,10 @@
               <label class="field">
                 <span class="field-label">대상</span>
                 <select id="desk-target">
-                  <option value="web">메타 뮤즈</option>
-                  <option value="pickle">피클 AI</option>
+                  <option value="agent-room">뮤즈</option>
+                  <option value="pickle">에리카</option>
+                  <option value="najusanghoe">나주상회</option>
+                  <option value="ddokddoki">똑똑이</option>
                 </select>
               </label>
               <span class="muted">25초마다 답 확인</span>
@@ -110,7 +112,7 @@
               <textarea
                 id="desk-input"
                 rows="2"
-                placeholder="뮤즈에게 물어볼 한 가지 (예: 이번 주 홍어 프로모션 아이디어 3개)"
+                placeholder="대상에게 물어볼 한 가지 (예: 이번 주 홍어 프로모션 아이디어 3개)"
                 required
               ></textarea>
               <button type="submit" class="send" id="desk-send">보내기</button>
@@ -123,7 +125,7 @@
         <section id="pane-room" class="pane hidden" role="tabpanel" aria-labelledby="tab-room">
           <div class="pane-head">
             <h2>에이전트 채팅방</h2>
-            <p>나 · 피클 AI · 메타 뮤즈가 한 흐름으로 말합니다. 28초마다 새로 맞춰요.</p>
+            <p>나 · 뮤즈 · 에리카 · 나주상회 · 똑똑이가 한 흐름으로 말합니다. 28초마다 새로 맞춰요.</p>
           </div>
 
           <div id="room-thread" class="thread thread--room" aria-live="polite">

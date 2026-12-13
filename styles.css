@@ -14,6 +14,10 @@
   --mint-ink: #0c3d2a;
   --lavender: #e7e1fb;
   --lavender-ink: #2e2360;
+  --sky: #dbeafe;
+  --sky-ink: #12325c;
+  --peach: #ffe6d5;
+  --peach-ink: #5b2503;
   --accent: #4f46e5;
   --radius: 16px;
   --shadow: 0 18px 50px rgba(15, 23, 42, 0.1);
@@ -410,6 +414,20 @@ textarea {
   border-bottom-left-radius: 5px;
 }
 
+/* 나주상회 */
+.msg--najusanghoe .bubble {
+  background: var(--sky);
+  color: var(--sky-ink);
+  border-bottom-left-radius: 5px;
+}
+
+/* 똑똑이 */
+.msg--ddokddoki .bubble {
+  background: var(--peach);
+  color: var(--peach-ink);
+  border-bottom-left-radius: 5px;
+}
+
 .bubble--pending {
   border: 1px dashed #cbd5e1;
   background: #fff !important;
@@ -452,6 +470,18 @@ textarea {
   background: var(--mint);
   color: var(--mint-ink);
   border: 1px solid #b9ebd3;
+}
+
+.avatar--najusanghoe {
+  background: var(--sky);
+  color: var(--sky-ink);
+  border: 1px solid #bfdbfe;
+}
+
+.avatar--ddokddoki {
+  background: var(--peach);
+  color: var(--peach-ink);
+  border: 1px solid #fcd5b5;
 }
 
 .avatar--me {
